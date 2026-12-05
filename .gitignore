@@ -1,0 +1,5 @@
+# OpenFOAM solver logs
+log.*
+
+# Temporary simulation files
+*.foam~
