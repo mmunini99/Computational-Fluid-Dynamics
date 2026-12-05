@@ -1,0 +1,92 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       dictionary;
+    location    "6.5/uniform/functionObjects";
+    object      functionObjectProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+cdf7e925f5746741c316f5fbcf39ad0dfca90775
+{
+    forceCoeffs
+    {
+        scalar
+        {
+            Cd              2.76302429970467;
+            CdPressure      2.291842048024846;
+            CdViscous       0.471182251679824;
+            CdInternal      0;
+            Cd(f)           1.381512149852335;
+            Cd(f)Pressure   1.145921024012423;
+            Cd(f)Viscous    0.235591125839912;
+            Cd(f)Internal   0;
+            Cd(r)           1.381512149852335;
+            Cd(r)Pressure   1.145921024012423;
+            Cd(r)Viscous    0.235591125839912;
+            Cd(r)Internal   0;
+            Cl              1.434245358580303;
+            ClPressure      1.434894181865109;
+            ClViscous       -0.0006488232848060494;
+            ClInternal      0;
+            Cl(f)           -6.10223801257689;
+            Cl(f)Pressure   -6.109011609211388;
+            Cl(f)Viscous    0.006773596634498486;
+            Cl(f)Internal   0;
+            Cl(r)           7.536483371157193;
+            Cl(r)Pressure   7.543905791076497;
+            Cl(r)Viscous    -0.007422419919304536;
+            Cl(r)Internal   0;
+            CmPitch         -6.819360691867041;
+            CmPitchPressure -6.826458700143943;
+            CmPitchViscous  0.007098008276901511;
+            CmPitchInternal 0;
+            CmRoll          2.102625464832131e-17;
+            CmRollPressure  2.105277569598259e-17;
+            CmRollViscous   -2.652104766127869e-20;
+            CmRollInternal  0;
+            CmYaw           -8.565851783034107e-18;
+            CmYawPressure   -7.223290042734648e-18;
+            CmYawViscous    -1.342561740299459e-18;
+            CmYawInternal   0;
+            Cs              -9.482245176171216e-22;
+            CsPressure      0;
+            CsViscous       -9.482245176171216e-22;
+            CsInternal      0;
+            Cs(f)           -8.566325895292916e-18;
+            Cs(f)Pressure   -7.223290042734648e-18;
+            Cs(f)Viscous    -1.343035852558268e-18;
+            Cs(f)Internal   0;
+            Cs(r)           8.565377670775299e-18;
+            Cs(r)Pressure   7.223290042734648e-18;
+            Cs(r)Viscous    1.34208762804065e-18;
+            Cs(r)Internal   0;
+        }
+    }
+}
+
+fieldAverage
+{
+    U
+    {
+        totalIter       4849;
+        totalTime       1.500309192945658;
+    }
+    p
+    {
+        totalIter       4849;
+        totalTime       1.500309192945658;
+    }
+}
+
+
+// ************************************************************************* //

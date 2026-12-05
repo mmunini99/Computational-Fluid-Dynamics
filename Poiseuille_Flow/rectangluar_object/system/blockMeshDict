@@ -1,0 +1,124 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+convertToMeters 1;
+
+vertices
+(
+    // z = 0
+    (0    0    0)   // 0
+    (0.21 0    0)   // 1
+    (0.79 0    0)   // 2
+    (1    0    0)   // 3
+    (0    0.1  0)   // 4
+    (0.21 0.1  0)   // 5
+    (0.79 0.1  0)   // 6
+    (1    0.1  0)   // 7
+    (0.25 0.04 0)   // 8   rectangle: bottom-left
+    (0.75 0.04 0)   // 9   rectangle: bottom-right
+    (0.75 0.06 0)   // 10  rectangle: top-right
+    (0.25 0.06 0)   // 11  rectangle: top-left
+    // z = 0.01
+    (0    0    0.01)   // 12
+    (0.21 0    0.01)   // 13
+    (0.79 0    0.01)   // 14
+    (1    0    0.01)   // 15
+    (0    0.1  0.01)   // 16
+    (0.21 0.1  0.01)   // 17
+    (0.79 0.1  0.01)   // 18
+    (1    0.1  0.01)   // 19
+    (0.25 0.04 0.01)   // 20
+    (0.75 0.04 0.01)   // 21
+    (0.75 0.06 0.01)   // 22
+    (0.25 0.06 0.01)   // 23
+);
+
+blocks
+(
+    // 0: left cap (standard)
+    hex (0 1 5 4 12 13 17 16)    (21 40 1) simpleGrading (1 1 1)
+    // 1: right cap (standard)
+    hex (2 3 7 6 14 15 19 18)    (21 40 1) simpleGrading (1 1 1)
+    // 2: bottom plate block (thin at the plate)
+    hex (1 2 9 8 13 14 21 20)    (50 24 1) simpleGrading (1 0.25 1)
+    // 3: right end block (thin at the rectangle face)
+    hex (2 6 10 9 14 18 22 21)   (40 24 1) simpleGrading (1 0.25 1)
+    // 4: top plate block (thin at the plate)
+    hex (6 5 11 10 18 17 23 22)  (50 24 1) simpleGrading (1 0.25 1)
+    // 5: left end block (thin at the rectangle face)
+    hex (5 1 8 11 17 13 20 23)   (40 24 1) simpleGrading (1 0.25 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces ((0 12 16 4));
+    }
+    outlet
+    {
+        type patch;
+        faces ((3 7 19 15));
+    }
+    walls
+    {
+        type wall;
+        faces
+        (
+            // bottom wall
+            (0 1 13 12)
+            (1 2 14 13)
+            (2 3 15 14)
+            // top wall
+            (4 16 17 5)
+            (6 5 17 18)
+            (6 18 19 7)
+        );
+    }
+    obstacle
+    {
+        type wall;
+        faces
+        (
+            (8 20 21 9)     // bottom plate
+            (9 21 22 10)    // right face
+            (11 10 22 23)   // top plate
+            (8 11 23 20)    // left face
+        );
+    }
+    frontAndBack
+    {
+        type empty;
+        faces
+        (
+            // z = 0
+            (0 4 5 1)
+            (2 6 7 3)
+            (1 8 9 2)
+            (2 9 10 6)
+            (6 10 11 5)
+            (5 11 8 1)
+            // z = 0.01
+            (12 13 17 16)
+            (14 15 19 18)
+            (13 14 21 20)
+            (14 18 22 21)
+            (18 17 23 22)
+            (17 13 20 23)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);
