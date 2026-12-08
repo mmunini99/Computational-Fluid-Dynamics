@@ -10,7 +10,7 @@ FoamFile
 application     pimpleFoam;
 
 startFrom       startTime;
-startTime       0;
+startTime       200;
 stopAt          endTime;
 endTime         500;              
 
