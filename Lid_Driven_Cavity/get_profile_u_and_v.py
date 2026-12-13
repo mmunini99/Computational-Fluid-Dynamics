@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse, glob, os, re, sys
 import numpy as np
+from scipy.interpolate import LinearNDInterpolator
 
 U_LID = 1.0
 
@@ -34,28 +35,32 @@ def extract(case, wanted_time=None):
     t = latest_time(case, wanted_time)
     U = read_internal(os.path.join(case, t, "U"), 3)
     p = read_internal(os.path.join(case, t, "p"), 1)
-    n = U.shape[0]
-    N = int(round(np.sqrt(n)))
-    if N * N != n: sys.exit(f"{case}: {n} celle, non N x N")
-    # blockMesh: indice cella = i + N*j  (x veloce)  ->  campo[j, i]
-    Ux = U[:, 0].reshape(N, N)
-    Uy = U[:, 1].reshape(N, N)
-    P  = p.reshape(N, N)
-    c  = (np.arange(N) + 0.5) / N                 # centri cella (uniforme, L=1)
-    h  = N // 2
-    # x=0.5 cade sulla faccia fra colonne h-1 e h (N pari): media delle due
-    ux_v = 0.5 * (Ux[:, h-1] + Ux[:, h]); uy_v = 0.5 * (Uy[:, h-1] + Uy[:, h]); p_v = 0.5 * (P[:, h-1] + P[:, h])
-    uy_h = 0.5 * (Uy[h-1, :] + Uy[h, :]); ux_h = 0.5 * (Ux[h-1, :] + Ux[h, :]); p_h = 0.5 * (P[h-1, :] + P[h, :])
-    if N % 2:   # N dispari: x=0.5 e' un centro cella
-        ux_v, uy_v, p_v = Ux[:, h], Uy[:, h], P[:, h]
-        uy_h, ux_h, p_h = Uy[h, :], Ux[h, :], P[h, :]
-    # punti di parete (condizioni al contorno): u=0 su fondo, u=U_LID sul lid; v=0 su tutte
-    y  = np.concatenate([[0.0], c, [1.0]])
-    x  = y.copy()
-    ux_v = np.concatenate([[0.0], ux_v, [U_LID]]); uy_v = np.concatenate([[0.0], uy_v, [0.0]])
-    p_v  = np.concatenate([[p_v[0]], p_v, [p_v[-1]]])                  # zeroGradient
-    uy_h = np.concatenate([[0.0], uy_h, [0.0]]);   ux_h = np.concatenate([[0.0], ux_h, [0.0]])
+    C = read_internal(os.path.join(case, t, "C"), 3)   # centri cella reali
+
+    pts = C[:, :2]                                     # solo x, y
+    fUx = LinearNDInterpolator(pts, U[:, 0])
+    fUy = LinearNDInterpolator(pts, U[:, 1])
+    fp  = LinearNDInterpolator(pts, p)
+
+    # punti di campionamento lungo le linee centrali (dentro il primo/ultimo centro cella)
+    s  = np.linspace(0.005, 0.995, 400)
+    xv = np.full_like(s, 0.5)       # linea verticale x = 0.5
+    yh = np.full_like(s, 0.5)       # linea orizzontale y = 0.5
+
+    # valori interpolati
+    ux_v, uy_v, p_v = fUx(xv, s), fUy(xv, s), fp(xv, s)
+    ux_h, uy_h, p_h = fUx(s, yh), fUy(s, yh), fp(s, yh)
+
+    # aggiungo i punti di parete (condizioni al contorno)
+    y = np.concatenate([[0.0], s, [1.0]])
+    x = y.copy()
+    ux_v = np.concatenate([[0.0], ux_v, [U_LID]])
+    uy_v = np.concatenate([[0.0], uy_v, [0.0]])
+    p_v  = np.concatenate([[p_v[0]], p_v, [p_v[-1]]])      # zeroGradient
+    ux_h = np.concatenate([[0.0], ux_h, [0.0]])
+    uy_h = np.concatenate([[0.0], uy_h, [0.0]])
     p_h  = np.concatenate([[p_h[0]], p_h, [p_h[-1]]])
+
     return t, (y, ux_v, uy_v, p_v), (x, ux_h, uy_h, p_h)
 
 def save_csv(case, t, vert, horiz):
