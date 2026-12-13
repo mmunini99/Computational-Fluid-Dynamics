@@ -22,22 +22,22 @@ FoamFile
     {
         type            wall;
         inGroups        1(wall);
-        nFaces          256;
-        startFace       130560;
+        nFaces          128;
+        startFace       32512;
     }
     fixedWalls
     {
         type            wall;
         inGroups        1(wall);
-        nFaces          768;
-        startFace       130816;
+        nFaces          384;
+        startFace       32640;
     }
     frontAndBack
     {
         type            empty;
         inGroups        1(empty);
-        nFaces          131072;
-        startFace       131584;
+        nFaces          32768;
+        startFace       33024;
     }
 )
 
