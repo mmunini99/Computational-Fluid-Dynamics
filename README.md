@@ -5,7 +5,7 @@ Requirements: OpenFOAM, Python 3, `numpy, scipy, pandas`, ParaView
 
 In `system/controlDict` set `writeFormat ascii;` and `writeCompression off;`.
 
-## 1. Run the simulation
+## 1. Lid Driven Cavity
 
 Re = 1/nu (lid velocity = 1, size = 1), set `nu` in `constant/transportProperties`.
 
@@ -19,7 +19,7 @@ icoFoam                 # or: pimpleFoam
 
 For `pimpleFoam` add `constant/momentumTransport` with `simulationType laminar;`.
 
-## 2. Streamfunction
+## 1.a. Streamfunction
 
 Inside the folder, run the following:
 
@@ -27,7 +27,7 @@ Inside the folder, run the following:
 postProcess -func streamFunction -latestTime
 ```
 
-## 3. Centerlines of U, V, p (cavity)
+## 1.b. Centerlines of U, V, p (cavity)
 
 ```bash
 postProcess -func writeCellCentres -latestTime   # writes the C field
@@ -39,7 +39,7 @@ Output: `folder_name/centerlines_t<time>.csv`
 
 Options: `--time 30` to choose the time, no argument = all `name*/` folders.
 
-## 4. Poiseuille flow (channel)
+## 2. Poiseuille flow (channel)
 
 Channel between two walls at y = 0 and y = H, flow along x.
 Boundary conditions: inlet `U fixedValue`, `p zeroGradient`;
